@@ -4,518 +4,172 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shark Squad — Seu Plano</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#4A3220">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/reparticao.css">
 <style>
-  :root {
-    --bg-primary: #FFFFFF;
-    --bg-panel: #F5F8FC;
-    --bg-panel-alt: #EAF0F7;
-    --blue: #0B3D66;
-    --blue-deep: #082C4A;
-    --accent: #D9A441;
-    --accent-soft: #F0CB80;
-    --accent-text: #9C6E1E;
-    --text-primary: #16283D;
-    --text-muted: #64778C;
-    --border: rgba(11,61,102,0.12);
-    --font-display: 'Oswald', sans-serif;
-    --font-body: 'Inter', sans-serif;
-  }
-
-  * { box-sizing: border-box; }
-
-  body {
-    margin: 0;
-    background: #FFFFFF;
-    color: var(--text-primary);
-    font-family: var(--font-body);
-    line-height: 1.5;
-    min-height: 100vh;
-  }
-
-  .wordmark {
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--blue);
-    font-size: 1.05rem;
-  }
-  .wordmark span { color: var(--accent-text); }
-
-  header {
-    padding: 22px 24px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  main {
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 40px 20px 80px;
-  }
+  :root { --largura: 720px; }
 
   /* ---------- TELA DE CÓDIGO ---------- */
-  #tela-codigo {
-    min-height: 70vh;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-  }
-
-  #tela-codigo h1 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 2rem;
-    margin: 0 0 8px;
-  }
-
-  #tela-codigo p {
-    color: var(--text-muted);
-    margin: 0 0 28px;
-    max-width: 420px;
-  }
-
-  .campo-codigo {
-    display: flex;
-    gap: 10px;
-    width: 100%;
-    max-width: 380px;
-  }
-
-  #input-codigo {
-    flex: 1;
-    background: var(--bg-panel);
-    border: 1px solid var(--border);
-    color: var(--text-primary);
-    padding: 14px 16px;
-    border-radius: 4px;
-    font-size: 1rem;
-    font-family: var(--font-body);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-  #input-codigo:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-
-  .btn-primario {
-    background: var(--accent);
-    color: #0B1E33;
-    border: none;
-    padding: 14px 22px;
-    border-radius: 4px;
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: 0.95rem;
-    cursor: pointer;
-  }
-  .btn-primario:hover { background: var(--accent-soft); }
-  .btn-primario:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
-
-  #mensagem-codigo {
-    margin-top: 14px;
-    color: #E58B7B;
-    font-size: 0.9rem;
-    min-height: 1.2em;
-  }
+  #tela-codigo { min-height: 52vh; display:flex; flex-direction:column; justify-content:center; }
+  #tela-codigo h1 { font:600 30px/1.1 T,sans-serif; letter-spacing:.02em; margin:0 0 8px; }
+  #tela-codigo p { color:var(--q); margin:0 0 22px; max-width:420px; font-size:14.5px; }
+  .campo-codigo { display:flex; gap:10px; width:100%; max-width:420px; padding:14px; background:var(--crt); border-radius:10px; box-shadow:inset 0 0 14px #000,0 0 0 4px var(--moldura),0 0 0 6px var(--marrom2); }
+  #input-codigo { flex:1; min-width:0; background:transparent; border:2px solid rgba(255,179,58,.45); color:var(--ambar); padding:10px 12px; border-radius:4px;
+    font:400 28px/1 C,monospace; letter-spacing:.25em; text-transform:uppercase; text-shadow:0 0 6px rgba(255,179,58,.55); }
+  #input-codigo::placeholder { color:rgba(255,179,58,.35); letter-spacing:.06em; font-size:21px; }
+  #input-codigo:focus { outline:none; border-color:var(--ambar); box-shadow:0 0 10px rgba(255,179,58,.35); }
+  #mensagem-codigo { margin-top:16px; color:var(--laranja); font-size:14px; font-weight:700; min-height:1.2em; }
 
   /* ---------- CONTEÚDO PRINCIPAL ---------- */
-  #conteudo-principal { display: none; }
+  #conteudo-principal { display:none; }
+  .saudacao { font:600 28px/1.1 T,sans-serif; letter-spacing:.02em; margin:0 0 20px; text-transform:uppercase; }
+  .saudacao .accent { color:var(--laranja); }
+  .subtitulo { color:var(--q); margin:0 0 32px; }
 
-  .saudacao {
-    font-family: var(--font-display);
-    font-size: 1.6rem;
-    font-weight: 600;
-    margin: 0 0 4px;
-  }
-  .saudacao .accent { color: var(--blue); }
+  /* abas = orelhas de pasta */
+  .tab-bar { display:flex; gap:4px; margin-bottom:22px; border-bottom:3px solid var(--marrom2); padding:0 4px; }
+  .tab-btn { flex:1; background:linear-gradient(180deg,#8A7650,#6F5F3C); border:2px solid var(--marrom2); border-bottom:0; border-radius:6px 6px 0 0; padding:11px 0 9px;
+    font:600 13px/1 T,sans-serif; letter-spacing:.1em; text-transform:uppercase; color:#F6E7C4; cursor:pointer; transition:filter .12s; }
+  .tab-btn:hover { filter:brightness(1.1); }
+  .tab-btn.ativo { background:var(--mostarda); color:var(--tinta); box-shadow:inset 0 2px 0 rgba(255,255,255,.35); padding-top:13px; margin-top:-4px; }
 
-  .subtitulo {
-    color: var(--text-muted);
-    margin: 0 0 32px;
-  }
+  .aba-conteudo { display:none; }
+  .aba-conteudo.ativa { display:block; animation:entra .3s ease both; }
+  @keyframes entra { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
 
-  /* ---------- TAB BAR (navegação tipo app) ---------- */
-  .tab-bar {
-    display: flex;
-    gap: 4px;
-    background: var(--bg-panel-alt);
-    padding: 4px;
-    border-radius: 12px;
-    margin-bottom: 28px;
-  }
-  .tab-btn {
-    flex: 1;
-    background: transparent;
-    border: none;
-    padding: 11px 0;
-    border-radius: 9px;
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    cursor: pointer;
-  }
-  .tab-btn.ativo {
-    background: #FFFFFF;
-    color: var(--blue);
-    box-shadow: 0 1px 3px rgba(11,61,102,0.14);
-  }
+  /* ---------- RESUMO: monitor âmbar ---------- */
+  .card-resumo { position:relative; background:var(--crt); border-radius:12px; box-shadow:inset 0 0 18px #000,0 0 0 5px var(--moldura),0 0 0 7px var(--marrom2),6px 9px 0 7px rgba(42,29,19,.3);
+    margin:8px 7px 10px; padding:28px 20px; display:flex; flex-direction:column; align-items:center; gap:24px; overflow:hidden; }
+  .card-resumo::after { content:''; position:absolute; inset:0; background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px); pointer-events:none; }
+  .anel-progresso { position:relative; width:190px; height:190px; }
+  .anel-progresso svg { width:100%; height:100%; transform:rotate(-90deg); filter:drop-shadow(0 0 6px rgba(255,179,58,.45)); }
+  .anel-fundo { fill:none; stroke:rgba(255,179,58,.14); stroke-width:10; }
+  .anel-frente { fill:none; stroke:var(--ambar); stroke-width:10; stroke-linecap:butt; stroke-dasharray:327; stroke-dashoffset:327; transition:stroke-dashoffset .8s ease; }
+  .anel-texto { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .anel-valor { font:400 54px/1 C,monospace; color:var(--ambar); text-shadow:0 0 10px rgba(255,179,58,.6); }
+  .anel-rotulo { font:400 18px/1 C,monospace; color:rgba(255,179,58,.6); margin-top:4px; text-transform:uppercase; }
+  .stats-secundarios { display:flex; gap:12px; width:100%; }
+  .stat-pill { flex:1; border:2px solid rgba(255,179,58,.3); border-radius:6px; padding:12px; text-align:center; }
+  .stat-pill-valor { font:400 34px/1 C,monospace; color:var(--ambar); text-shadow:0 0 8px rgba(255,179,58,.55); }
+  .stat-pill-rotulo { font:400 16px/1.1 C,monospace; color:rgba(255,179,58,.6); margin-top:4px; }
 
-  .aba-conteudo { display: none; }
-  .aba-conteudo.ativa { display: block; }
+  .resumo-calorico { display:flex; gap:28px; flex-wrap:wrap; padding:24px 0 36px; border-bottom:1px solid var(--linha); margin-bottom:36px; }
+  .stat .valor { font:400 2.4rem/1 C,monospace; color:var(--laranja); }
+  .stat.principal .valor { font-size:3rem; }
+  .stat .rotulo { color:var(--q); font-size:.85rem; margin-top:6px; }
 
-  /* ---------- CARD RESUMO COM ANEL DE PROGRESSO ---------- */
-  .card-resumo {
-    background: #FFFFFF;
-    border-radius: 18px;
-    box-shadow: 0 2px 10px rgba(11,61,102,0.09), 0 1px 3px rgba(11,61,102,0.06);
-    padding: 32px 26px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 26px;
-  }
+  h2.secao-titulo { font:600 16px/1 T,sans-serif; letter-spacing:.08em; text-transform:uppercase; margin:0 0 14px; padding:8px 0 7px; border-bottom:2px solid var(--tinta); }
 
-  .anel-progresso {
-    position: relative;
-    width: 190px;
-    height: 190px;
-  }
-  .anel-progresso svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-  .anel-fundo { fill: none; stroke: var(--bg-panel-alt); stroke-width: 10; }
-  .anel-frente {
-    fill: none;
-    stroke: var(--blue);
-    stroke-width: 10;
-    stroke-linecap: round;
-    stroke-dasharray: 327;
-    stroke-dashoffset: 327;
-    transition: stroke-dashoffset 0.8s ease;
-  }
-  .anel-texto {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-  .anel-valor {
-    font-family: var(--font-display);
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--blue);
-    line-height: 1;
-  }
-  .anel-rotulo { color: var(--text-muted); font-size: 0.8rem; margin-top: 4px; }
+  /* ---------- REFEIÇÕES: fichas ---------- */
+  .refeicao { position:relative; display:flex; gap:14px; background:var(--ficha); border:2px solid var(--marrom); border-radius:3px; box-shadow:3px 3px 0 rgba(42,29,19,.28); padding:16px 16px 14px; margin-bottom:16px; }
+  .refeicao .icone { flex-shrink:0; width:46px; height:46px; padding:10px; border-radius:7px; background:var(--crt); color:var(--ambar); box-shadow:inset 0 0 8px #000,0 0 0 3px var(--moldura); filter:drop-shadow(0 0 3px rgba(255,179,58,.35)); }
+  .refeicao .icone svg { width:100%; height:100%; }
+  .refeicao .corpo { flex:1; min-width:0; }
+  .refeicao .nome-refeicao { font:600 18px/1.1 T,sans-serif; letter-spacing:.06em; text-transform:uppercase; margin:2px 0 8px; color:var(--tinta); padding-bottom:7px; border-bottom:2px solid var(--tinta); }
+  .item-alimento { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:9px 0; flex-wrap:wrap; }
+  .item-alimento + .item-alimento { border-top:1px dashed var(--linha); }
+  .item-alimento .desc { color:var(--tinta); font-size:14.5px; font-weight:700; flex:1; min-width:180px; }
+  .item-alimento .desc .gramas { color:var(--laranja); font-weight:700; }
+  .btn-trocar { background:var(--bg-panel); border:2px solid var(--marrom); color:var(--marrom); font:600 11px/1 T,sans-serif; letter-spacing:.12em; text-transform:uppercase;
+    padding:7px 11px; border-radius:2px; cursor:pointer; white-space:nowrap; box-shadow:0 2px 0 var(--marrom); }
+  .btn-trocar::before { content:'⇄ '; }
+  .btn-trocar:hover { background:var(--mostarda); color:var(--tinta); }
+  .btn-trocar:active { transform:translateY(2px); box-shadow:none; }
+  .opcoes-troca { display:none; flex-wrap:wrap; gap:7px; padding:12px; margin:2px 0 6px; width:100%; background:#F3E6C6; border:1.5px dashed var(--marrom); border-radius:2px; }
+  .opcoes-troca.aberto { display:flex; }
+  .opcao-pill { background:var(--ficha); border:1.5px solid #B8955B; color:var(--tinta); font:700 13px/1.1 M,monospace; padding:7px 10px; border-radius:2px; cursor:pointer; }
+  .opcao-pill:hover { border-color:var(--laranja); }
+  .opcao-pill.selecionada { background:var(--crt); color:var(--ambar); border-color:var(--crt); }
+  .vegetais-nota { margin-top:8px; padding-top:9px; border-top:1px dashed var(--linha); color:var(--q); font-size:13px; }
 
-  .stats-secundarios {
-    display: flex;
-    gap: 14px;
-    width: 100%;
-  }
-  .stat-pill {
-    flex: 1;
-    background: var(--bg-panel);
-    border-radius: 12px;
-    padding: 14px 16px;
-    text-align: center;
-  }
-  .stat-pill-valor {
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--blue);
-  }
-  .stat-pill-rotulo { color: var(--text-muted); font-size: 0.78rem; margin-top: 2px; }
+  /* ---------- EXTRAS: gavetas expansíveis ---------- */
+  .painel-expansivel { background:var(--ficha); border:2px solid var(--marrom); border-radius:3px; box-shadow:3px 3px 0 rgba(42,29,19,.28); margin-bottom:14px; overflow:hidden; }
+  .painel-cabecalho { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; cursor:pointer; user-select:none;
+    background:linear-gradient(180deg,#8A7650,#6F5F3C); border-bottom:2px solid var(--marrom2); }
+  .painel-cabecalho h3 { margin:0; font:600 16px/1.2 T,sans-serif; letter-spacing:.06em; text-transform:uppercase; color:#F6E7C4; }
+  .painel-seta { flex:0 0 26px; height:26px; display:flex; align-items:center; justify-content:center; border-radius:13px; background:linear-gradient(180deg,#F3D27A,#B8862A 60%,#7A5A18); color:var(--marrom2); font-size:14px; transition:transform .2s ease; box-shadow:0 2px 0 rgba(0,0,0,.35); }
+  .painel-expansivel:not(.aberto) .painel-cabecalho { border-bottom:0; }
+  .painel-expansivel.aberto .painel-seta { transform:rotate(180deg); }
+  .painel-corpo { display:none; padding:16px 16px 18px; color:var(--q); font-size:14px; line-height:1.55; }
+  .painel-expansivel.aberto .painel-corpo { display:block; }
+  .painel-corpo p { margin:0 0 12px; }
+  .painel-corpo ul { margin:0 0 12px; padding-left:20px; }
+  .painel-corpo li { margin-bottom:6px; }
+  .painel-corpo .btn-primario { margin-top:4px; }
 
-  .resumo-calorico {
-    display: flex;
-    gap: 28px;
-    flex-wrap: wrap;
-    padding: 24px 0 36px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 36px;
-  }
+  .caminhos-tabs { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+  .caminho-tab { background:var(--ficha); border:1.5px solid var(--marrom); color:var(--tinta); padding:8px 14px; border-radius:2px; cursor:pointer; font:600 13px/1 T,sans-serif; letter-spacing:.08em; }
+  .caminho-tab.ativo { background:var(--mostarda); }
+  .caminho-conteudo { display:none; }
+  .caminho-conteudo.ativo { display:block; }
 
-  .stat { }
-  .stat .valor {
-    font-family: var(--font-display);
-    font-size: 2.4rem;
-    font-weight: 700;
-    color: var(--blue);
-    line-height: 1;
-  }
-  .stat.principal .valor { font-size: 3rem; }
-  .stat .rotulo {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    margin-top: 6px;
-  }
+  .meta-hidratacao { display:inline-block; background:var(--crt); color:var(--ambar); font:400 30px/1 C,monospace; padding:10px 14px; border-radius:7px; margin-bottom:12px;
+    box-shadow:inset 0 0 8px #000,0 0 0 3px var(--moldura); text-shadow:0 0 8px rgba(255,179,58,.55); }
+  .semana-hidratacao { display:flex; gap:6px; margin-top:12px; flex-wrap:wrap; }
+  .dia-check { display:flex; flex-direction:column; align-items:center; gap:5px; min-width:38px; }
+  .dia-check span { font:600 11px/1 T,sans-serif; letter-spacing:.08em; color:var(--q); text-transform:uppercase; }
+  .dia-check input { appearance:none; -webkit-appearance:none; width:30px; height:30px; margin:0; border:2px solid var(--marrom); border-radius:3px; background:#fff8e8; cursor:pointer;
+    display:grid; place-content:center; box-shadow:inset 0 2px 3px rgba(58,39,26,.15); }
+  .dia-check input::before { content:'✓'; font:700 18px/1 M,monospace; color:var(--ambar); transform:scale(0); transition:transform .12s; }
+  .dia-check input:checked { background:var(--crt); border-color:var(--crt); }
+  .dia-check input:checked::before { transform:scale(1); }
+  .dia-check input:focus-visible { outline:3px solid var(--mostarda); outline-offset:1px; }
 
-  h2.secao-titulo {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.3rem;
-    margin: 0 0 18px;
-    padding-top: 8px;
-  }
+  .semana-caminhos { display:flex; flex-direction:column; margin-top:12px; border-top:2px solid var(--tinta); }
+  .dia-caminho { display:flex; align-items:center; justify-content:space-between; padding:9px 2px; border-bottom:1px dashed var(--linha); }
+  .dia-caminho > span { font-size:14px; color:var(--tinta); font-weight:700; }
+  .dia-caminho-opcoes { display:flex; gap:6px; }
+  .btn-letra-caminho { width:34px; height:34px; border-radius:3px; border:2px solid var(--marrom); background:#fff8e8; color:var(--marrom); font:600 15px/1 T,sans-serif; cursor:pointer; }
+  .btn-letra-caminho:hover { background:#F3DFA8; }
+  .btn-letra-caminho.selecionada { background:var(--crt); color:var(--ambar); border-color:var(--crt); text-shadow:0 0 6px rgba(255,179,58,.6); }
 
-  /* ---------- REFEIÇÕES ---------- */
-  .refeicao {
-    display: flex;
-    gap: 16px;
-    background: #FFFFFF;
-    box-shadow: 0 1px 4px rgba(11,61,102,0.08), 0 1px 2px rgba(11,61,102,0.05);
-    padding: 20px 22px;
-    margin-bottom: 14px;
-    border-radius: 16px;
-  }
+  .bloco-obs, .lista-vegetais { position:relative; background:#fff8e8; border:1.5px dashed var(--marrom); border-radius:2px; padding:14px 16px; color:var(--q); font-size:13.5px; line-height:1.5; }
+  .bloco-obs { margin-top:18px; }
+  .bloco-obs strong { color:var(--laranja); }
+  .lista-vegetais { margin-bottom:18px; }
+  .lista-vegetais p { margin:0 0 6px; }
+  .lista-vegetais p:last-child { margin-bottom:0; }
+  .lista-vegetais strong { color:var(--tinta); }
 
-  .refeicao .icone {
-    flex-shrink: 0;
-    width: 44px;
-    height: 44px;
-    padding: 10px;
-    border-radius: 50%;
-    background: var(--bg-panel-alt);
-    color: var(--blue);
-  }
-  .refeicao .icone svg { width: 100%; height: 100%; }
-
-  .refeicao .corpo { flex: 1; min-width: 0; }
-
-  .refeicao .nome-refeicao {
-    font-weight: 600;
-    margin: 0 0 10px;
-    font-size: 1.05rem;
-    color: var(--blue);
-  }
-
-  .item-alimento {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 7px 0;
-    flex-wrap: wrap;
-  }
-  .item-alimento + .item-alimento { border-top: 1px solid var(--border); }
-
-  .item-alimento .desc { color: var(--text-primary); }
-  .item-alimento .desc .gramas { color: var(--accent-text); font-weight: 700; }
-
-  .btn-trocar {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    font-family: var(--font-body);
-    font-size: 0.8rem;
-    padding: 6px 12px;
-    border-radius: 20px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .btn-trocar:hover { border-color: var(--accent); color: var(--accent-soft); }
-
-  .opcoes-troca {
-    display: none;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 10px 0 4px;
-    width: 100%;
-  }
-  .opcoes-troca.aberto { display: flex; }
-
-  .opcao-pill {
-    background: var(--bg-panel-alt);
-    border: 1px solid var(--border);
-    color: var(--text-primary);
-    font-size: 0.82rem;
-    padding: 7px 13px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-family: var(--font-body);
-  }
-  .opcao-pill:hover { border-color: var(--accent); }
-  .opcao-pill.selecionada { background: var(--accent); color: #0B1E33; border-color: var(--accent); font-weight: 600; }
-
-  .vegetais-nota {
-    margin-top: 10px;
-    padding-top: 8px;
-    color: var(--text-muted);
-    font-size: 0.85rem;
-  }
-
-  /* ---------- SEÇÕES EXPANSÍVEIS ---------- */
-  .painel-expansivel {
-    background: #FFFFFF;
-    box-shadow: 0 1px 4px rgba(11,61,102,0.08), 0 1px 2px rgba(11,61,102,0.05);
-    border-radius: 16px;
-    margin-bottom: 14px;
-    overflow: hidden;
-  }
-
-  .painel-cabecalho {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 22px;
-    cursor: pointer;
-    user-select: none;
-  }
-  .painel-cabecalho h3 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.05rem;
-  }
-  .painel-seta { color: var(--accent); transition: transform 0.2s ease; font-size: 1.1rem; }
-  .painel-expansivel.aberto .painel-seta { transform: rotate(180deg); }
-
-  .painel-corpo {
-    display: none;
-    padding: 0 22px 22px;
-    color: var(--text-muted);
-  }
-  .painel-expansivel.aberto .painel-corpo { display: block; }
-  .painel-corpo p { margin: 0 0 12px; }
-  .painel-corpo ul { margin: 0 0 12px; padding-left: 20px; }
-  .painel-corpo li { margin-bottom: 6px; }
-
-  /* Três Caminhos */
-  .caminhos-tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 16px;
-    flex-wrap: wrap;
-  }
-  .caminho-tab {
-    background: var(--bg-panel-alt);
-    border: 1px solid var(--border);
-    color: var(--text-primary);
-    padding: 9px 16px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-family: var(--font-body);
-    font-size: 0.88rem;
-  }
-  .caminho-tab.ativo { background: var(--accent); color: #0B1E33; border-color: var(--accent); font-weight: 600; }
-  .caminho-conteudo { display: none; }
-  .caminho-conteudo.ativo { display: block; }
-
-  /* Hidratação */
-  .meta-hidratacao {
-    font-family: var(--font-display);
-    color: var(--accent);
-    font-size: 1.6rem;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-  .semana-hidratacao {
-    display: flex;
-    gap: 8px;
-    margin-top: 16px;
-    flex-wrap: wrap;
-  }
-  .dia-check {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-  }
-  .dia-check span { font-size: 0.75rem; color: var(--text-muted); }
-  .dia-check input {
-    width: 26px;
-    height: 26px;
-    accent-color: var(--accent);
-    cursor: pointer;
-  }
-
-  .semana-caminhos {
-    display: flex;
-    flex-direction: column;
-    margin-top: 16px;
-    border-top: 1px solid var(--border);
-  }
-  .dia-caminho {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 4px;
-    border-bottom: 1px solid var(--border);
-  }
-  .dia-caminho > span { font-size: 0.9rem; color: var(--text-primary); font-weight: 500; }
-  .dia-caminho-opcoes { display: flex; gap: 6px; }
-  .btn-letra-caminho {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: #FFFFFF;
-    color: var(--text-muted);
-    font-family: var(--font-body);
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .btn-letra-caminho:hover { border-color: var(--blue); }
-  .btn-letra-caminho.selecionada { background: var(--blue); color: #FFFFFF; border-color: var(--blue); }
-
-  footer {
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    padding: 30px 20px;
-  }
-
-  .bloco-obs {
-    background: var(--bg-panel-alt);
-    border-left: 3px solid var(--accent);
-    border-radius: 0 6px 6px 0;
-    padding: 16px 20px;
-    margin-top: 4px;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-  }
-  .bloco-obs strong { color: var(--text-primary); }
-
-  .lista-vegetais {
-    background: var(--bg-panel-alt);
-    border-radius: 6px;
-    padding: 14px 18px;
-    margin-bottom: 16px;
-    font-size: 0.85rem;
-    color: var(--text-muted);
-  }
-  .lista-vegetais p { margin: 0 0 6px; }
-  .lista-vegetais p:last-child { margin-bottom: 0; }
-  .lista-vegetais strong { color: var(--blue); }
+  #lista-compras ul { margin:0; }
+  #lista-compras li::marker { color:var(--mostarda); }
 
   @media (max-width: 480px) {
-    .resumo-calorico { gap: 20px; }
-    .stat .valor { font-size: 2rem; }
-    .stat.principal .valor { font-size: 2.4rem; }
-    .refeicao { flex-direction: column; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; animation: none !important; }
+    main { padding-left:14px; padding-right:14px; }
+    .tab-btn { font-size:11.5px; letter-spacing:.06em; }
+    .stat .valor { font-size:2rem; }
+    .refeicao .icone { position:absolute; top:12px; right:14px; width:36px; height:36px; padding:7px; }
+    .refeicao .nome-refeicao { padding-right:48px; min-height:36px; display:flex; align-items:flex-end; }
   }
 
   @media print {
-    .tab-bar, .btn-trocar, .opcoes-troca, header, #tela-codigo { display: none !important; }
-    .aba-conteudo { display: block !important; margin-bottom: 24px; }
-    .refeicao, .painel-expansivel, .card-resumo { box-shadow: none !important; border: 1px solid #ddd; }
-    body { background: #fff; }
+    html, body { background:#fff !important; padding:0; }
+    .tab-bar, .btn-trocar, .opcoes-troca, header, #tela-codigo, footer { display:none !important; }
+    main { border:0; box-shadow:none; background:#fff; }
+    .aba-conteudo { display:block !important; margin-bottom:24px; }
+    .refeicao, .painel-expansivel, .card-resumo { box-shadow:none !important; border:1px solid #bbb; }
+    .card-resumo { background:#fff; }
+    .card-resumo::after { display:none; }
+    .anel-valor, .stat-pill-valor, .anel-rotulo, .stat-pill-rotulo { color:#33261A; text-shadow:none; }
+    .anel-frente { stroke:#33261A; }
+    .painel-cabecalho { background:#fff; }
+    .painel-cabecalho h3 { color:#33261A; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wordmark">SHARK<span>SQUAD</span></div>
+<header class="console">
+  <a class="back" href="https://sharksquad.com.br/">◂ Shark Squad</a>
+  <div class="row">
+    <div class="tv"><div class="scr"><img src="img/favicon.svg" alt=""></div></div>
+    <div class="brand">
+      <div class="d">Divisão de Nutrição</div>
+      <div class="wordmark">SHARK START</div>
+      <div class="o">Portal do seu plano</div>
+    </div>
+  </div>
 </header>
 
 <main>
@@ -686,7 +340,7 @@
   </section>
 </main>
 
-<footer>Shark Squad</footer>
+<footer><span>Formulário SS-START/02</span><span>Keep moving</span></footer>
 
 <script>
 // ============================================================
@@ -845,7 +499,7 @@ async function buscarPlano() {
     const dados = await resp.json();
 
     if (!dados.encontrado) {
-      msg.style.color = '#E58B7B';
+      msg.style.color = 'var(--laranja)';
       msg.textContent = 'Código não encontrado. Confira e tente de novo.';
       return;
     }
@@ -856,7 +510,7 @@ async function buscarPlano() {
     document.getElementById('conteudo-principal').style.display = 'block';
   } catch (erro) {
     console.error('Erro ao buscar/renderizar plano:', erro);
-    msg.style.color = '#E58B7B';
+    msg.style.color = 'var(--laranja)';
     msg.textContent = 'Não deu pra buscar seu plano agora. Tente de novo em instantes.';
   }
 }

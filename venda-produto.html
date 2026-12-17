@@ -4,63 +4,57 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shark Squad — Shark Start</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#4A3220">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/reparticao.css">
 <style>
-  :root {
-    --bg-primary: #FFFFFF;
-    --bg-panel: #F5F8FC;
-    --bg-panel-alt: #EAF0F7;
-    --blue: #0B3D66;
-    --blue-deep: #082C4A;
-    --accent: #D9A441;
-    --accent-soft: #F0CB80;
-    --accent-text: #9C6E1E;
-    --text-primary: #16283D;
-    --text-muted: #64778C;
-    --border: rgba(11,61,102,0.12);
-    --font-display: 'Oswald', sans-serif;
-    --font-body: 'Inter', sans-serif;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #fff; color: var(--text-primary); font-family: var(--font-body); line-height: 1.6; }
-  .wordmark { font-family: var(--font-display); font-weight: 700; letter-spacing: .04em; color: var(--blue); font-size: 1.05rem; }
-  .wordmark span { color: var(--accent-text); }
-  header { padding: 22px 24px; border-bottom: 1px solid var(--border); }
-  main { max-width: 640px; margin: 0 auto; padding: 0 20px 80px; }
+  :root { --largura: 560px; }
+  .hero { padding: 6px 0 4px; }
+  .hero .produto-nome { display:inline-block; font:600 11px/1 T,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--tinta); background:var(--mostarda); padding:5px 7px; margin-bottom:14px; }
+  .hero h1 { font:600 29px/1.12 T,sans-serif; letter-spacing:.01em; margin:0 0 14px; }
+  .hero p.sub { color:var(--q); font-size:15px; line-height:1.55; margin:0; }
 
-  .hero { padding: 48px 0 32px; }
-  .hero .produto-nome { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 12px; }
-  .hero h1 { font-family: var(--font-display); font-size: 2.1rem; font-weight: 700; margin: 0 0 14px; line-height:1.15; }
-  .hero p.sub { color: var(--text-muted); font-size: 1.05rem; margin: 0; }
+  .preco-card { position:relative; background:var(--crt); border-radius:10px; padding:22px 20px 20px; margin:30px 6px 10px; text-align:center;
+    box-shadow:inset 0 0 14px #000,0 0 0 4px var(--moldura),0 0 0 6px var(--marrom2),5px 8px 0 6px rgba(42,29,19,.3); color:var(--ambar); overflow:hidden; }
+  .preco-card::before { content:'VALOR ▸'; display:block; font:400 17px/1 C,monospace; color:rgba(255,179,58,.6); }
+  .preco-card::after { content:''; position:absolute; inset:0; background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px); pointer-events:none; }
+  .preco-card .valor { font:400 64px/1 C,monospace; margin-top:6px; text-shadow:0 0 10px rgba(255,179,58,.6); }
+  .preco-card .comparativo { font:400 18px/1.15 C,monospace; color:#FFD27A; margin-top:8px; opacity:.85; }
+  .preco-card .btn-cta { position:relative; z-index:1; display:block; width:100%; margin-top:20px; text-shadow:none; }
 
-  .preco-card { background: var(--blue); color:#fff; border-radius: 18px; padding: 28px 26px; margin: 32px 0; text-align:center; }
-  .preco-card .valor { font-family: var(--font-display); font-size: 2.6rem; font-weight:700; }
-  .preco-card .comparativo { font-size: .85rem; color: rgba(255,255,255,0.75); margin-top: 6px; }
-  .btn-cta { display:block; width:100%; background: var(--accent); color: var(--blue-deep); text-decoration:none; text-align:center; font-weight:700; padding: 16px; border-radius: 10px; margin-top: 20px; font-size: 1.02rem; }
+  h2.secao { display:flex; align-items:center; gap:10px; font:600 16px/1 T,sans-serif; letter-spacing:.08em; text-transform:uppercase; margin:40px 0 14px; padding-bottom:7px; border-bottom:2px solid var(--tinta); }
+  h2.secao::before { counter-increment:sec; content:'SEÇ. 0' counter(sec); background:var(--mostarda); font-size:11px; letter-spacing:.08em; padding:5px 6px; }
+  main { counter-reset:sec; }
 
-  h2.secao { font-family: var(--font-display); font-size: 1.4rem; font-weight:600; margin: 44px 0 18px; }
-
-  .lista-beneficios { list-style:none; padding:0; margin:0; }
-  .lista-beneficios li { display:flex; gap:12px; padding: 12px 0; border-top: 1px solid var(--border); }
+  .lista-beneficios { list-style:none; padding:4px 14px; margin:0; background:var(--ficha); border:2px solid var(--marrom); border-radius:3px; box-shadow:3px 3px 0 rgba(42,29,19,.28); }
+  .lista-beneficios li { display:flex; gap:12px; padding:12px 0; border-top:1px dashed var(--linha); font-size:14px; line-height:1.45; }
   .lista-beneficios li:first-child { border-top:none; }
-  .lista-beneficios .check { color: var(--accent-text); font-weight:700; flex-shrink:0; }
+  .lista-beneficios .check { flex-shrink:0; width:22px; height:22px; display:flex; align-items:center; justify-content:center; background:var(--crt); color:var(--ambar); border-radius:3px; font-size:13px; margin-top:1px; box-shadow:0 0 0 2px var(--moldura); }
 
-  .passo { display:flex; gap:16px; margin-bottom: 22px; }
-  .passo .num { font-family: var(--font-display); font-weight:700; color:#fff; background: var(--blue); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:.95rem; }
-  .passo .corpo strong { display:block; margin-bottom: 2px; }
-  .passo .corpo span { color: var(--text-muted); font-size: .92rem; }
+  .passo { display:flex; gap:14px; align-items:flex-start; margin-bottom:12px; background:var(--ficha); border:2px solid var(--marrom); border-radius:3px; padding:12px; box-shadow:3px 3px 0 rgba(42,29,19,.28); }
+  .passo .num { flex-shrink:0; width:38px; height:38px; display:flex; align-items:center; justify-content:center; background:var(--crt); color:var(--ambar); border-radius:6px; font:400 26px/1 C,monospace; box-shadow:0 0 0 3px var(--moldura); text-shadow:0 0 6px rgba(255,179,58,.6); }
+  .passo .corpo strong { display:block; font:600 16px/1.2 T,sans-serif; letter-spacing:.02em; margin-bottom:4px; }
+  .passo .corpo span { color:var(--q); font-size:13.5px; line-height:1.45; }
 
-  .caixa-transparencia { background: var(--bg-panel-alt); border-radius: 12px; padding: 18px 20px; font-size: .92rem; color: var(--text-muted); margin-top: 14px; }
-  .caixa-transparencia strong { color: var(--text-primary); }
-
-  footer { text-align:center; color: var(--text-muted); font-size:.8rem; padding: 30px 20px; }
+  .caixa-transparencia { position:relative; background:var(--ficha); border:2px solid var(--marrom); border-radius:3px; box-shadow:3px 3px 0 rgba(42,29,19,.28); padding:20px 16px 16px; font-size:14px; line-height:1.55; color:var(--q); margin-top:14px; }
+  .caixa-transparencia::before { content:''; position:absolute; top:-8px; left:18px; width:54px; height:10px; border-radius:3px; background:linear-gradient(#cfcfcf,#9a9a9a); }
+  .caixa-transparencia strong { color:var(--tinta); }
+  main > .btn-cta { display:block; width:100%; }
 </style>
 </head>
 <body>
 
-<header><div class="wordmark">SHARK<span>SQUAD</span></div></header>
+<header class="console">
+  <a class="back" href="https://sharksquad.com.br/">◂ Shark Squad</a>
+  <div class="row">
+    <div class="tv"><div class="scr"><img src="img/favicon.svg" alt=""></div></div>
+    <div class="brand">
+      <div class="d">Divisão de Nutrição</div>
+      <div class="wordmark">SHARK START</div>
+      <div class="o">Plano alimentar sob medida</div>
+    </div>
+  </div>
+</header>
 
 <main>
   <div class="hero">
@@ -111,7 +105,7 @@
   <a href="https://wa.me/5521995289859?text=Oi!%20Quero%20garantir%20o%20Shark%20Start." class="btn-cta" style="margin-top:40px;">Quero o Shark Start — R$ 110</a>
 </main>
 
-<footer>Shark Squad</footer>
+<footer><span>Formulário SS-START/01</span><span>Keep moving</span></footer>
 
 </body>
 </html>
