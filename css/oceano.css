@@ -1,0 +1,36 @@
+/* Shark Squad · visual "Oceano claro" (o mesmo do consultório), base comum do Shark Start */
+@font-face{font-family:'Plus Jakarta Sans';src:url(../fonts/PlusJakartaSans.woff2) format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:'Press Start 2P';src:url(../fonts/PressStart2P-400.woff2) format('woff2');font-display:swap}
+:root{color-scheme:light;
+  --fundo:#EEF1F6;--cartao:#FFFFFF;--borda:#E3E7EE;--borda2:#D5DBE4;--suave:#F3F5F8;--suave2:#F8F9FB;
+  --marinho:#0A1628;--azul:#0066FF;--azul2:#0057D9;--azulclaro:#E8F0FF;--ciano:#00CFFF;--amarelo:#FFD700;--amareloclaro:#FFF6CC;
+  --texto:#111827;--cinza:#4B5563;--cinza2:#8EA0BA;--ok:#047857;--erro:#C2410C;
+  /* nomes antigos, usados no código das páginas */
+  --blue:var(--azul2);--blue-deep:var(--marinho);--accent:var(--azul);--accent-soft:var(--azul2);--accent-text:var(--azul2);
+  --text-primary:var(--texto);--text-muted:var(--cinza);--border:var(--borda);--bg-panel:var(--suave2);--bg-panel-alt:var(--suave);
+  --laranja:var(--erro);
+  --ui:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;--font-display:var(--ui);--font-body:var(--ui)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.55 var(--ui);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+::selection{background:#CCE0FF}
+
+.topo{background:var(--marinho);color:#B8C4D6;padding:18px 20px 64px}
+.topo .cx{max-width:var(--largura,560px);margin:0 auto;display:flex;align-items:center;gap:12px}
+.marca{display:flex;align-items:center;gap:12px}
+.marca img{width:42px;height:42px;border-radius:12px;flex:none}
+.marca .nome{display:flex;flex-direction:column;gap:6px;line-height:1}
+.marca .nome b{font:400 10px/1.2 'Press Start 2P',monospace;color:#fff;letter-spacing:.02em}
+.marca .nome small{font:600 12px var(--ui);color:#B8C4D6}
+.topo .voltar{margin-left:auto;font:600 13px var(--ui);color:#B8C4D6;padding:8px 12px;border-radius:10px;text-decoration:none}
+.topo .voltar:hover{background:rgba(255,255,255,.08);color:#fff}
+
+main{display:block;max-width:var(--largura,560px);margin:-48px auto 0;padding:0 14px 30px}
+footer{max-width:var(--largura,560px);margin:0 auto;padding:0 20px 34px;display:flex;justify-content:space-between;font-size:12px;color:var(--cinza2)}
+
+.cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:20px;padding:18px}
+.btn-primario,.btn-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;border-radius:14px;background:var(--azul);color:#fff;
+  font:800 15px var(--ui);text-decoration:none;text-align:center;padding:12px 20px;cursor:pointer;box-shadow:0 10px 24px rgba(0,102,255,.22);transition:background .15s,transform .1s}
+.btn-primario:hover,.btn-cta:hover{background:var(--azul2)}
+.btn-primario:active,.btn-cta:active{transform:translateY(2px)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

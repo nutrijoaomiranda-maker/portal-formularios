@@ -4,55 +4,48 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shark Squad — Shark Start</title>
-<meta name="theme-color" content="#4A3220">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/reparticao.css">
+<meta name="theme-color" content="#0A1628">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/oceano.css">
 <style>
   :root { --largura: 560px; }
-  .hero { padding: 6px 0 4px; }
-  .hero .produto-nome { display:inline-block; font:600 11px/1 T,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--tinta); background:var(--mostarda); padding:5px 7px; margin-bottom:14px; }
-  .hero h1 { font:600 29px/1.12 T,sans-serif; letter-spacing:.01em; margin:0 0 14px; }
-  .hero p.sub { color:var(--q); font-size:15px; line-height:1.55; margin:0; }
+  .hero { background:#fff; border:1px solid var(--borda); border-radius:20px; padding:22px 20px; }
+  .hero .produto-nome { display:inline-flex; align-items:center; gap:6px; font:800 12px var(--ui); letter-spacing:.06em; text-transform:uppercase; color:var(--marinho); background:var(--amarelo); padding:5px 10px; border-radius:999px; margin-bottom:14px; }
+  .hero h1 { font:800 26px/1.2 var(--ui); letter-spacing:-.01em; margin:0 0 12px; }
+  .hero p.sub { color:var(--cinza); font-size:15px; margin:0; }
 
-  .preco-card { position:relative; background:var(--crt); border-radius:10px; padding:22px 20px 20px; margin:30px 6px 10px; text-align:center;
-    box-shadow:inset 0 0 14px #000,0 0 0 4px var(--moldura),0 0 0 6px var(--marrom2),5px 8px 0 6px rgba(42,29,19,.3); color:var(--ambar); overflow:hidden; }
-  .preco-card::before { content:'VALOR ▸'; display:block; font:400 17px/1 C,monospace; color:rgba(255,179,58,.6); }
-  .preco-card::after { content:''; position:absolute; inset:0; background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px); pointer-events:none; }
-  .preco-card .valor { font:400 64px/1 C,monospace; margin-top:6px; text-shadow:0 0 10px rgba(255,179,58,.6); }
-  .preco-card .comparativo { font:400 18px/1.15 C,monospace; color:#FFD27A; margin-top:8px; opacity:.85; }
-  .preco-card .btn-cta { position:relative; z-index:1; display:block; width:100%; margin-top:20px; text-shadow:none; }
+  .preco-card { background:var(--marinho); color:#fff; border-radius:20px; padding:22px 20px; margin:14px 0 0; }
+  .preco-card::before { content:'Investimento'; display:block; font:700 11px var(--ui); letter-spacing:.08em; text-transform:uppercase; color:var(--amarelo); }
+  .preco-card .valor { font:800 46px/1.1 var(--ui); letter-spacing:-.02em; margin-top:4px; }
+  .preco-card .comparativo { font-size:13px; color:#B8C4D6; margin-top:8px; }
+  .preco-card .btn-cta { display:flex; width:100%; margin-top:18px; box-shadow:none; }
 
-  h2.secao { display:flex; align-items:center; gap:10px; font:600 16px/1 T,sans-serif; letter-spacing:.08em; text-transform:uppercase; margin:40px 0 14px; padding-bottom:7px; border-bottom:2px solid var(--tinta); }
-  h2.secao::before { counter-increment:sec; content:'SEÇ. 0' counter(sec); background:var(--mostarda); font-size:11px; letter-spacing:.08em; padding:5px 6px; }
-  main { counter-reset:sec; }
+  h2.secao { font:700 11px var(--ui); letter-spacing:.08em; text-transform:uppercase; color:var(--cinza); margin:26px 4px 8px; }
 
-  .lista-beneficios { list-style:none; padding:4px 14px; margin:0; background:var(--ficha); border:2px solid var(--marrom); border-radius:3px; box-shadow:3px 3px 0 rgba(42,29,19,.28); }
-  .lista-beneficios li { display:flex; gap:12px; padding:12px 0; border-top:1px dashed var(--linha); font-size:14px; line-height:1.45; }
-  .lista-beneficios li:first-child { border-top:none; }
-  .lista-beneficios .check { flex-shrink:0; width:22px; height:22px; display:flex; align-items:center; justify-content:center; background:var(--crt); color:var(--ambar); border-radius:3px; font-size:13px; margin-top:1px; box-shadow:0 0 0 2px var(--moldura); }
+  .lista-beneficios { list-style:none; padding:4px 18px; margin:0; background:#fff; border:1px solid var(--borda); border-radius:20px; }
+  .lista-beneficios li { display:flex; gap:12px; padding:13px 0; font-size:14.5px; line-height:1.45; }
+  .lista-beneficios li + li { border-top:1px solid #EEF1F5; }
+  .lista-beneficios .check { flex-shrink:0; width:26px; height:26px; display:flex; align-items:center; justify-content:center; background:var(--azulclaro); color:var(--azul2); border-radius:8px; font-size:13px; font-weight:800; }
 
-  .passo { display:flex; gap:14px; align-items:flex-start; margin-bottom:12px; background:var(--ficha); border:2px solid var(--marrom); border-radius:3px; padding:12px; box-shadow:3px 3px 0 rgba(42,29,19,.28); }
-  .passo .num { flex-shrink:0; width:38px; height:38px; display:flex; align-items:center; justify-content:center; background:var(--crt); color:var(--ambar); border-radius:6px; font:400 26px/1 C,monospace; box-shadow:0 0 0 3px var(--moldura); text-shadow:0 0 6px rgba(255,179,58,.6); }
-  .passo .corpo strong { display:block; font:600 16px/1.2 T,sans-serif; letter-spacing:.02em; margin-bottom:4px; }
-  .passo .corpo span { color:var(--q); font-size:13.5px; line-height:1.45; }
+  .passos { background:#fff; border:1px solid var(--borda); border-radius:20px; padding:6px 18px; }
+  .passo { display:flex; gap:14px; align-items:flex-start; padding:14px 0; }
+  .passo + .passo { border-top:1px solid #EEF1F5; }
+  .passo .num { flex-shrink:0; width:36px; height:36px; display:flex; align-items:center; justify-content:center; background:var(--azulclaro); color:var(--azul2); border-radius:10px; font:800 15px var(--ui); }
+  .passo:last-child .num { background:var(--azul); color:#fff; }
+  .passo .corpo strong { display:block; font:800 15px/1.3 var(--ui); margin-bottom:2px; }
+  .passo .corpo span { color:var(--cinza); font-size:14px; }
 
-  .caixa-transparencia { position:relative; background:var(--ficha); border:2px solid var(--marrom); border-radius:3px; box-shadow:3px 3px 0 rgba(42,29,19,.28); padding:20px 16px 16px; font-size:14px; line-height:1.55; color:var(--q); margin-top:14px; }
-  .caixa-transparencia::before { content:''; position:absolute; top:-8px; left:18px; width:54px; height:10px; border-radius:3px; background:linear-gradient(#cfcfcf,#9a9a9a); }
-  .caixa-transparencia strong { color:var(--tinta); }
-  main > .btn-cta { display:block; width:100%; }
+  .caixa-transparencia { background:#fff; border:1px solid var(--borda); border-radius:20px; padding:18px; font-size:14.5px; color:var(--cinza); }
+  .caixa-transparencia strong { color:var(--texto); }
+  main > .btn-cta { display:flex; width:100%; }
 </style>
 </head>
 <body>
 
-<header class="console">
-  <a class="back" href="https://sharksquad.com.br/">◂ Shark Squad</a>
-  <div class="row">
-    <div class="tv"><div class="scr"><img src="img/favicon.svg" alt=""></div></div>
-    <div class="brand">
-      <div class="d">Divisão de Nutrição</div>
-      <div class="wordmark">SHARK START</div>
-      <div class="o">Plano alimentar sob medida</div>
-    </div>
+<header class="topo">
+  <div class="cx">
+    <div class="marca"><img src="img/logo.svg" alt=""><span class="nome"><b>SHARK SQUAD</b><small>Shark Start · plano sem consulta</small></span></div>
+    <a class="voltar" href="https://sharksquad.com.br/">‹ Início</a>
   </div>
 </header>
 
@@ -79,6 +72,7 @@
   </ul>
 
   <h2 class="secao">Como funciona, do pagamento ao acesso</h2>
+  <div class="passos">
   <div class="passo">
     <div class="num">1</div>
     <div class="corpo"><strong>Você me chama no WhatsApp</strong><span>Envio um link de pagamento (Pix ou cartão) na hora, direto pelo chat.</span></div>
@@ -95,6 +89,7 @@
     <div class="num">4</div>
     <div class="corpo"><strong>Você recebe um e-mail com seu código de acesso</strong><span>Junto com o link do portal do Shark Start, pra acessar quando quiser.</span></div>
   </div>
+  </div>
 
   <h2 class="secao">Pra quem é (e pra quem não é)</h2>
   <div class="caixa-transparencia">
@@ -105,7 +100,7 @@
   <a href="https://wa.me/5521995289859?text=Oi!%20Quero%20garantir%20o%20Shark%20Start." class="btn-cta" style="margin-top:40px;">Quero o Shark Start — R$ 110</a>
 </main>
 
-<footer><span>Formulário SS-START/01</span><span>Keep moving</span></footer>
+<footer><span>Shark Squad · Keep moving</span><span>© 2026</span></footer>
 
 </body>
 </html>
